@@ -1,0 +1,22 @@
+# --- Secrets: NEVER commit these ---
+*.pem
+*.ppk
+*.key
+.env
+.env.*
+.aws/
+credentials
+config.json.local
+accessKeys.csv
+*_accessKeys.csv
+*secret*
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+
+# --- OS and editor files ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
