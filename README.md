@@ -20,7 +20,7 @@ server on AWS and gets alerted when something goes wrong.
 ## Current progress
 
 - [x] GitHub repository created
-- [ ] Billing safeguards and IAM review
+- [x] Billing safeguards and IAM review
 - [ ] Linux monitoring script
 - [ ] CloudWatch alarms
 - [ ] SNS email notifications
