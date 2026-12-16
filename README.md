@@ -62,4 +62,9 @@ current usage accurately. Using `top -bn2` is a planned improvement.
 ![Alarm OK](screenshots/03-cloudwatch-alarm-ok.png)
 ![Alarm history](screenshots/04-alarm-history.png)
 ![Alert email](screenshots/05-alert-email.png)
-![Alert email](screenshots/06-cpu-warning.png)
+![CPU warning](screenshots/06-cpu-warning.png)
+
+## Documentation
+
+- [Security setup](docs/security.md)
+- [Troubleshooting notes](docs/troubleshooting.md)
