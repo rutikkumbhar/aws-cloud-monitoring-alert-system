@@ -69,3 +69,12 @@ current usage accurately. Using `top -bn2` is a planned improvement.
 - [Security setup](docs/security.md)
 - [Troubleshooting notes](docs/troubleshooting.md)
 - [Architecture](architecture/architecture.md)
+- [Cleanup guide](docs/cleanup.md)
+
+## Future improvements
+
+- Install the CloudWatch Agent to publish memory and disk metrics and create
+  alarms on them.
+- Collect system logs in CloudWatch Logs.
+- Create a least-privilege IAM role for the agent.
+- Use `top -bn2` for a more accurate CPU reading in the script.
