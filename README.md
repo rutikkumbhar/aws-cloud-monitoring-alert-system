@@ -68,3 +68,4 @@ current usage accurately. Using `top -bn2` is a planned improvement.
 
 - [Security setup](docs/security.md)
 - [Troubleshooting notes](docs/troubleshooting.md)
+- [Architecture](architecture/architecture.md)
