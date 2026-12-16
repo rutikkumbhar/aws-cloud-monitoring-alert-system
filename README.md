@@ -1,14 +1,13 @@
 # AWS Cloud Monitoring & Alert System
 
-> **Status: Work in progress.** This is a learning project. Sections will be
-> added only after each part has been built and tested.
+> **Status:** Completed beginner version. See Future improvements for planned extensions.
 
 ## Overview
 
 A beginner-friendly project to learn how a cloud engineer monitors a Linux
 server on AWS and gets alerted when something goes wrong.
 
-## Planned AWS services and tools
+## AWS services and tools used
 
 - Amazon EC2 (Linux server to monitor)
 - Amazon CloudWatch (metrics, alarms, logs)
@@ -24,7 +23,7 @@ server on AWS and gets alerted when something goes wrong.
 - [x] Linux monitoring script
 - [x] CloudWatch alarms
 - [x] SNS email notifications
-- [ ] Testing and documentation
+- [x] Testing and documentation
 
 ## Monitoring script
 
