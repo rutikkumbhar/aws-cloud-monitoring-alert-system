@@ -63,6 +63,23 @@ current usage accurately. Using `top -bn2` is a planned improvement.
 ![Alert email](screenshots/05-alert-email.png)
 ![CPU warning](screenshots/06-cpu-warning.png)
 
+## Memory and disk metrics (CloudWatch Agent)
+
+- Installed the CloudWatch Agent on the instance with a minimal config that
+  publishes `mem_used_percent` and `disk_used_percent` every 60 seconds.
+- Attached an IAM role with only `CloudWatchAgentServerPolicy` to the instance
+  (no access keys on the server).
+- Alarm: `monitoring-lab-high-memory` (Average, 1-minute period, >= 70%),
+  notifying the same SNS topic.
+- Tested by allocating about 480 MB of memory for 5 minutes on the t3.micro
+  instance: memory reached about 73%, the alarm moved to In alarm, an email
+  was received, and the alarm returned to OK after the load ended.
+
+![CloudWatch Agent metrics](screenshots/07-cwagent-memory-disk-metrics.png)
+![Memory alarm in alarm](screenshots/08-memory-alarm-in-alarm.png)
+![Memory alert email](screenshots/09-memory-alert-email.png)
+![Memory alarm back to OK](screenshots/10-memory-alarm-back-to-ok.png)
+
 ## Documentation
 
 - [Security setup](docs/security.md)
@@ -72,8 +89,5 @@ current usage accurately. Using `top -bn2` is a planned improvement.
 
 ## Future improvements
 
-- Install the CloudWatch Agent to publish memory and disk metrics and create
-  alarms on them.
 - Collect system logs in CloudWatch Logs.
-- Create a least-privilege IAM role for the agent.
 - Use `top -bn2` for a more accurate CPU reading in the script.
