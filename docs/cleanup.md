@@ -16,19 +16,24 @@ Termination cannot be undone.
 | CloudWatch alarm | monitoring-lab-high-cpu |
 | SNS topic and subscription | monitoring-lab-alerts |
 | Budget (optional to keep) | monthly-cost-alert |
+| CloudWatch alarm (memory) | monitoring-lab-high-memory |
+| IAM role | monitoring-lab-cw-agent-role |
 
 ## Steps
 
 1. **EC2 > Instances:** select `monitoring-lab-server` (check the name
    carefully) > Instance state > Terminate. The root volume is deleted with it.
-2. **CloudWatch > Alarms:** select `monitoring-lab-high-cpu` > Actions > Delete.
+2. **CloudWatch > Alarms:** select both `monitoring-lab-high-cpu` and
+   `monitoring-lab-high-memory` > Actions > Delete.
 3. **SNS > Topics:** delete `monitoring-lab-alerts` (its subscription is
    removed with it).
-4. **EC2 > Security Groups:** delete `monitoring-lab-sg` after the instance is
+4. **IAM > Roles:** delete `monitoring-lab-cw-agent-role` (after the instance
+   is terminated).
+5. **EC2 > Security Groups:** delete `monitoring-lab-sg` after the instance is
    terminated.
-5. **EC2 > Key Pairs:** delete `monitoring-lab-key`, and delete the local
+6. **EC2 > Key Pairs:** delete `monitoring-lab-key`, and delete the local
    `.pem` file.
-6. Keep the budget alert, it is useful for the whole account.
+7. Keep the budget alert, it is useful for the whole account.
 
 ## Verify
 
