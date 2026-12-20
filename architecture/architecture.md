@@ -1,14 +1,20 @@
 # Architecture
 
+# Architecture
+
 ```mermaid
 flowchart LR
-    A[Bash script<br/>system_monitor.sh] -->|runs on| B[EC2 instance<br/>Amazon Linux 2023]
-    B -->|default metrics<br/>CPU, status checks| C[CloudWatch metrics]
-    C --> D[CloudWatch alarm<br/>CPU >= 70%, 5 min]
-    D -->|In alarm| E[SNS topic]
-    E --> F[Email]
+    S[Bash script<br/>system_monitor.sh] -->|runs on| E[EC2 instance<br/>Amazon Linux 2023]
+    E -->|default metrics<br/>CPU, status checks| M[CloudWatch metrics]
+    E -->|CloudWatch Agent<br/>memory, disk| M
+    R[IAM role<br/>CloudWatchAgentServerPolicy] -.->|permissions| E
+    M --> A1[Alarm: CPU >= 70%]
+    M --> A2[Alarm: memory >= 70%]
+    A1 -->|In alarm| N[SNS topic]
+    A2 -->|In alarm| N
+    N --> Mail[Email]
 ```
 
 The script checks CPU, memory, disk and uptime directly on the instance.
-Memory and disk usage are not sent to CloudWatch (the CloudWatch Agent was not
-implemented).
+CPU comes from default EC2 metrics; memory and disk are published by the
+CloudWatch Agent. Both alarms notify the same SNS topic.
